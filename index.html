@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhilesh | Portfolio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #6e8efb, #a777e3, #ff6a88, #f8d800);
+        background-size: 400% 400%;
+        animation: gradientBG 12s ease infinite;
+        color: #fff;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding: 20px;
+        position: relative;
+    }
+    @keyframes gradientBG {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        margin: 0 auto 30px auto;
+    }
+
+    #student-animation {
+        width: 280px;
+        height: 280px;
+        margin-bottom: 20px;
+    }
+
+    .name-section {
+        text-align: center;
+    }
+    .name-section h1 {
+        font-size: 5.5rem;
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(90deg, #ff6a88, #f8d800, #6e8efb, #a777e3);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+        animation: textGradient 6s ease infinite, fadeIn 2s ease forwards;
+    }
+    @keyframes textGradient {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+    .caption {
+        font-size: 1.8rem;
+        margin-top: 10px;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards 1s;
+        font-weight: 500;
+    }
+    .description {
+        font-size: 1.3rem;
+        margin-top: 12px;
+        max-width: 700px;
+        line-height: 1.6;
+        color: #f0f0f0;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards 2s;
+    }
+    @keyframes fadeIn {
+        to {opacity: 1;}
+    }
+
+    .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 85%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    button {
+        background: linear-gradient(135deg, #ff6a88, #ff99ac);
+        color: #fff;
+        border: none;
+        padding: 24px 0;
+        border-radius: 14px;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.4s ease;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        width: 100%;
+    }
+    button:hover {
+        background: linear-gradient(135deg, #f8d800, #fdeb71);
+        color: #333;
+        transform: scale(1.05);
+        box-shadow: 0 10px 18px rgba(0,0,0,0.4);
+        letter-spacing: 1px;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background: #fff;
+        color: #333;
+        padding: 20px;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 600px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .close {
+        position: absolute;
+        top: 10px; right: 15px;
+        font-size: 22px;
+        cursor: pointer;
+        color: #333;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        color: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 16px;
+    }
+    th, td {
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+    th {
+        background: rgba(255,255,255,0.2);
+    }
+
+    @media(max-width: 768px) {
+        .name-section h1 {
+            font-size: 3.5rem;
+        }
+        .description {
+            font-size: 1rem;
+            padding: 0 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Header Section -->
+<div class="header">
+    <!-- Animation -->
+    <div id="student-animation"></div>
+
+    <!-- Name & Captions -->
+    <div class="name-section">
+        <h1>Akhilesh</h1>
+        <p class="caption">Aspiring Engineer</p>
+        <p class="description">
+            I'm a passionate engineer with expertise in modern web technologies and a drive to create innovative solutions.
+            Explore my skills, certifications, and feel free to get in touch!
+        </p>
+    </div>
+</div>
+
+<!-- Buttons Section -->
+<div class="buttons">
+    <button onclick="openModal('contact')">Contact Me</button>
+    <button onclick="openModal('skills')">Skills</button>
+    <button onclick="openModal('certifications')">Certifications</button>
+    <button onclick="openModal('tools')">Other Tools</button>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+    // Lottie Animation
+    var animation = lottie.loadAnimation({
+        container: document.getElementById('student-animation'),
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: 'https://assets6.lottiefiles.com/packages/lf20_jcikwtux.json'
+    });
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+
+    function openModal(type) {
+        let title = "";
+        let content = "";
+
+        if (type === 'contact') {
+            title = "Contact Details";
+            content = `<table>
+                <tr><th>Type</th><th>Details</th></tr>
+                <tr><td>Email</td><td><a href="mailto:akhileshakki2005@gmail.com">akhileshakki2005@gmail.com</a></td></tr>
+                <tr><td>Phone</td><td>+91-8296380773</td></tr>
+            </table>`;
+        } else if (type === 'skills') {
+            title = "My Skills";
+            content = `<table>
+                <tr><th>Skill</th><th>Proficiency</th></tr>
+                <tr><td>HTML</td><td>Intermediate</td></tr>
+                <tr><td>CSS</td><td>Intermediate</td></tr>
+                <tr><td>Java</td><td>Intermediate</td></tr>
+                <tr><td>Flutter</td><td>Basic</td></tr>
+                <tr><td>SQL</td><td>Intermediate</td></tr>
+                <tr><td>MongoDB</td><td>Basic</td></tr>
+            </table>`;
+        } else if (type === 'certifications') {
+            title = "Certifications";
+            content = `<table>
+                <tr><th>Certification</th><th>Issued By</th><th>Status</th></tr>
+                <tr><td>Java Certification</td><td>Springboard</td><td>Completed</td></tr>
+                <tr><td>Generative AI Certification</td><td>Oracle</td><td>Ongoing</td></tr>
+            </table>`;
+        } else if (type === 'tools') {
+            title = "Other Tools (GitHub & Docker)";
+            content = `<table>
+                <tr><th>Tool</th><th>Key Features</th></tr>
+                <tr><td>GitHub</td><td>Version Control, Branching, Pull Requests, Issues, Actions (CI/CD)</td></tr>
+                <tr><td>Docker</td><td>Containers, Images, Dockerfile, Volumes, Networking</td></tr>
+            </table>`;
+        }
+
+        modalTitle.textContent = title;
+        modalBody.innerHTML = content;
+        modal.style.display = "flex";
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
